@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { members as seedMembers } from "@/data/members";
 import { useMembers } from "@/store/membersStore";
 
 function initials(name: string, fallback: string) {
@@ -13,40 +12,41 @@ function initials(name: string, fallback: string) {
 }
 
 export default function MemberPage() {
-  const added = useMembers((s) => s.members);
-  const members = [...added, ...seedMembers];
+  const members = useMembers((s) => s.members);
   return (
-    <main className="p-6">
-      <h1 className="text-2xl font-semibold mb-3">Members</h1>
-      <p className="text-sm text-gray-600 mb-4">รวมทั้งหมด {members.length} คน คลิกที่ชื่อเพื่อดูรายละเอียด</p>
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-        {members.map((m) => (
-          <Link
-            key={m.id}
-            href={`/member/${m.id}`}
-            className="rounded-lg border p-4 hover:bg-gray-50 transition-colors bg-white shadow-sm"
-          >
-            <div className="flex items-start gap-3">
-              <div
-                aria-hidden
-                className="w-10 h-10 rounded-full bg-gray-100 flex items-center justify-center text-sm font-semibold"
-              >
-                {initials(m.name, m.nameEn)}
-              </div>
-              <div className="flex-1">
-                <div className="font-medium">{m.name}</div>
-                <div className="text-xs text-gray-600">{m.nameEn}{m.nickname ? ` • ${m.nickname}` : ""}</div>
-                <div className="mt-2 flex flex-wrap gap-2 text-xs">
-                  <span className="px-2 py-0.5 rounded bg-gray-100">อายุ {m.ageYears}</span>
-                  <span className="px-2 py-0.5 rounded bg-gray-100">สูง {m.heightCm} ซม.</span>
-                  <span className="px-2 py-0.5 rounded bg-gray-100">หนัก {m.weightKg} กก.</span>
-                </div>
-                <p className="mt-2 line-clamp-2 text-sm text-gray-700">{m.bio}</p>
-              </div>
-            </div>
-          </Link>
-        ))}
-      </div>
-    </main>
+    <div>
+      <h1 className="uppercase tracking-tight">สมาชิก</h1>
+      <p className="text-sm text-gray-600 mt-1">ทั้งหมด {members.length} คน</p>
+
+      {members.length === 0 ? (
+        <div className="mt-6 rounded-lg border bg-white p-6">
+          <p className="text-sm text-gray-600">ยังไม่มีสมาชิก</p>
+          <Link href="/addmember" className="mt-3 inline-block rounded bg-black px-3 py-2 text-white hover:bg-black/80 text-sm">เพิ่มสมาชิกคนแรก</Link>
+        </div>
+      ) : (
+        <div className="mt-6 bg-white rounded-lg border">
+          <ul className="divide-y">
+            {members.map((m) => (
+              <li key={m.id}>
+                <Link
+                  href={`/member/${m.id}`}
+                  className="flex items-center gap-3 px-4 py-3 hover:bg-gray-50 transition-colors"
+                >
+                  <div className="w-8 h-8 rounded-full bg-gray-100 flex items-center justify-center text-xs font-semibold">
+                    {initials(m.name, m.nameEn)}
+                  </div>
+                  <div className="flex-1 min-w-0">
+                    <div className="truncate font-medium">{m.name}</div>
+                    <div className="truncate text-xs text-gray-600">{m.nameEn}</div>
+                  </div>
+                  <div className="text-xs text-gray-500">{m.role}</div>
+                  <span className="ml-2 text-gray-300">→</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+    </div>
   );
 }

@@ -3,29 +3,19 @@
 import Link from "next/link";
 import { usePortfolioStore } from "@/store/portfolioStore";
 import { useMembers } from "@/store/membersStore";
-import { members as seedMembers } from "@/data/members";
-import { getPortfolioSeeds } from "@/data/portfolioSeed";
+// No sample data imports
 
 export default function AdminDashboardPage() {
   const portfolios = usePortfolioStore((s) => s.portfolios);
   const addedMembers = useMembers((s) => s.members);
-  const membersCount = addedMembers.length + seedMembers.length;
-
-  function seedDemo() {
-    if (portfolios.length > 0) return;
-    const items = getPortfolioSeeds();
-    items.forEach((it) => usePortfolioStore.getState().add(it));
-  }
+  const membersCount = addedMembers.length;
+  // Sample seeding removed
 
   return (
     <div className="mx-auto max-w-6xl p-6 space-y-6">
       <header className="flex items-center justify-between">
         <h1 className="text-2xl font-semibold">Admin Dashboard</h1>
-        {portfolios.length === 0 && (
-          <button onClick={seedDemo} className="rounded border px-3 py-1.5 hover:bg-gray-50 shadow-sm text-sm">
-            เติมข้อมูลตัวอย่าง
-          </button>
-        )}
+        {/* Sample data button removed */}
       </header>
 
       <section className="grid grid-cols-1 sm:grid-cols-2 gap-4">

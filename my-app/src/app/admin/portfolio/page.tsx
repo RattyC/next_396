@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import { usePortfolioStore } from "@/store/portfolioStore";
-import { getPortfolioSeeds } from "@/data/portfolioSeed";
+// Sample seeding removed
 
 type SortKey = "name" | "gpa" | "school" | "createdAt";
 
@@ -48,17 +48,7 @@ export default function AdminPortfolioListPage() {
       <div className="flex items-center justify-between mb-4">
         <h1 className="text-2xl font-semibold">รายชื่อนักศึกษา (Portfolio)</h1>
         <div className="flex gap-2">
-          {portfolios.length === 0 && (
-            <button
-              className="rounded border px-4 py-2 hover:bg-gray-50 shadow-sm"
-              onClick={() => {
-                const items = getPortfolioSeeds();
-                items.forEach((it) => usePortfolioStore.getState().add(it));
-              }}
-            >
-              เติมข้อมูลตัวอย่าง
-            </button>
-          )}
+          {/* Sample data button removed */}
           {portfolios.length > 0 && (
             <button
               className="rounded border px-4 py-2 hover:bg-gray-50 shadow-sm"
@@ -111,7 +101,7 @@ export default function AdminPortfolioListPage() {
             {rows.length === 0 && (
               <tr>
                 <td colSpan={5} className="px-3 py-6 text-center text-gray-500">
-                  ยังไม่มีข้อมูล กด "เพิ่ม Portfolio" หรือปุ่ม "เติมข้อมูลตัวอย่าง" เพื่อเริ่มต้น
+                  ยังไม่มีข้อมูล กด "เพิ่ม Portfolio" เพื่อเริ่มต้น
                 </td>
               </tr>
             )}
